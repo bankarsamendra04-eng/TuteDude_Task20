@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshFold – Laundry Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Header & Navigation Bar (Preserved from Task 9) -->
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <div class="nav-brand">
+          <a href="#home" class="brand-logo">FreshFold</a>
+        </div>
+
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-user">
+            <span class="user-name">Samendra Bankar</span>
+          </div>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            aria-label="Open navigation menu"
+          >
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+
+          <ul class="mobile-menu" aria-label="Mobile navigation">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero Section (Preserved from Task 9) -->
+    <main class="hero-main">
+      <section id="home" class="hero-section">
+        <div class="hero-left">
+          <p class="hero-intro">YOUR LAUNDRY, OUR CARE</p>
+          <h1>Fresh Clothes. More Time for You.</h1>
+          <p class="hero-description">
+            Reliable wash, dry, and crisp folding delivered right to your doorstep.
+            We treat every garment with gentle care so you can enjoy spotless
+            clothes without spending your weekend sorting laundry.
+          </p>
+          <a href="#services" class="cta-button">Book a Service Today</a>
+        </div>
+
+        <div class="hero-right">
+          <img
+            src="assets/images/laundry-service.jpg"
+            alt="Neatly folded fresh clothes in a woven laundry basket next to a modern washing machine"
+            class="hero-image"
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- Service Overview / Achievements Section (Full-width outside hero container) -->
+    <section class="achievements-section" aria-label="Our Achievements">
+      <div class="section-inner achievements-grid">
+        <div class="achievements-heading">
+          <h2>Our Achievements</h2>
+        </div>
+
+        <div class="achievement-stats">
+          <div class="achievement-item">
+            <span class="achievement-number">15+</span>
+            <span class="achievement-label">Laundry Services</span>
+          </div>
+          <div class="achievement-item">
+            <span class="achievement-number">240+</span>
+            <span class="achievement-label">Happy Customers</span>
+          </div>
+          <div class="achievement-item">
+            <span class="achievement-number">2+</span>
+            <span class="achievement-label">Years of Experience</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Services Section -->
+    <section id="services" class="booking-section" aria-labelledby="services-heading">
+      <div class="section-inner booking-layout">
+        <!-- Left Area: Available Services -->
+        <div class="services-panel">
+          <div class="panel-header">
+            <h2 id="services-heading">Our Services</h2>
+            <p class="panel-subtitle">
+              Select the laundry services you need and add them to your cart.
+            </p>
+          </div>
+
+          <ul id="services-list" class="services-list" aria-label="Available laundry services">
+            <!-- Services rendered dynamically from script.js -->
+          </ul>
+
+          <p class="services-hint">
+            Add items to the cart and book your appointment in just a few clicks.
+          </p>
+        </div>
+
+        <!-- Right Area: Added Items Cart + Booking Form -->
+        <div class="booking-sidebar">
+          <!-- 1. Added Items / Cart -->
+          <div class="cart-panel" aria-labelledby="cart-heading">
+            <h2 id="cart-heading">Added Items</h2>
+
+            <div class="cart-table-wrapper">
+              <table class="cart-table" aria-label="Selected laundry services">
+                <thead>
+                  <tr>
+                    <th scope="col">S.No</th>
+                    <th scope="col">Service Name</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="cart-items-body">
+                  <!-- Cart rows rendered dynamically -->
+                </tbody>
+              </table>
+
+              <p id="empty-cart-message" class="empty-cart-message">
+                No items added yet. Choose a service from the left to get started.
+              </p>
+            </div>
+
+            <div class="cart-total-row">
+              <span class="cart-total-label">Total Amount</span>
+              <span id="cart-total" class="cart-total-amount">₹0</span>
+            </div>
+          </div>
+
+          <!-- 2. Booking Form -->
+          <div class="booking-form-panel" aria-labelledby="booking-form-heading">
+            <h2 id="booking-form-heading">Book Now</h2>
+
+            <form id="booking-form" class="booking-form" novalidate>
+              <div class="form-group">
+                <label for="customer-name">Full Name</label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  name="customerName"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  required
+                >
+                <span id="customer-name-error" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="customer-email">Email Address</label>
+                  <input
+                    type="email"
+                    id="customer-email"
+                    name="customerEmail"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  >
+                  <span id="customer-email-error" class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="customer-phone">Phone Number</label>
+                  <input
+                    type="tel"
+                    id="customer-phone"
+                    name="customerPhone"
+                    placeholder="10-digit mobile number"
+                    autocomplete="tel"
+                    required
+                  >
+                  <span id="customer-phone-error" class="field-error" aria-live="polite"></span>
+                </div>
+              </div>
+
+              <button type="submit" id="book-now-btn" class="book-now-btn">
+                Book Now
+              </button>
+
+              <p id="booking-feedback" class="booking-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality Description Section -->
+    <section id="about" class="quality-section" aria-labelledby="quality-heading">
+      <div class="section-inner">
+        <div class="section-header-center">
+          <h2 id="quality-heading">Why Choose FreshFold</h2>
+          <p>
+            Every garment receives attentive care from pickup to doorstep delivery.
+          </p>
+        </div>
+
+        <div class="quality-grid">
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 4.8L20 8l-4 3.9.9 5.5L12 14.8l-4.9 2.6.9-5.5L4 8l5.6-1.2L12 2z"/>
+              </svg>
+            </div>
+            <h3>Premium Services</h3>
+            <p>
+              Careful fabric-specific cleaning, gentle detergents, and crisp finishing that keep your clothes looking fresh.
+            </p>
+          </article>
+
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Quick Support</h3>
+            <p>
+              Friendly assistance for scheduling pickups, updating orders, or handling special garment instructions.
+            </p>
+          </article>
+
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15.5 14"/>
+              </svg>
+            </div>
+            <h3>Timely Delivery</h3>
+            <p>
+              Dependable pickup and return slots so your fresh laundry arrives right when you need it.
+            </p>
+          </article>
+
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                <line x1="7" y1="7" x2="7.01" y2="7"/>
+              </svg>
+            </div>
+            <h3>Affordable Prices</h3>
+            <p>
+              Clear, honest per-service pricing with no hidden charges for everyday wear or delicate garments.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter Subscription Section -->
+    <section class="newsletter-section" aria-labelledby="newsletter-heading">
+      <div class="section-inner newsletter-container">
+        <div class="newsletter-copy">
+          <h2 id="newsletter-heading">Subscribe to our newsletter.</h2>
+          <p>
+            Stay updated with seasonal care tips, service updates, and FreshFold offers.
+          </p>
+        </div>
+
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <div class="newsletter-inputs">
+            <div class="newsletter-field">
+              <label for="newsletter-name" class="sr-only">Full Name</label>
+              <input
+                type="text"
+                id="newsletter-name"
+                name="newsletterName"
+                placeholder="Full name"
+                autocomplete="name"
+                required
+              >
+            </div>
+            <div class="newsletter-field">
+              <label for="newsletter-email" class="sr-only">Email Address</label>
+              <input
+                type="email"
+                id="newsletter-email"
+                name="newsletterEmail"
+                placeholder="Email"
+                autocomplete="email"
+                required
+              >
+            </div>
+          </div>
+
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+          <p id="newsletter-feedback" class="newsletter-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact" class="site-footer">
+      <div class="section-inner footer-grid">
+        <div class="footer-brand-col">
+          <a href="#home" class="footer-logo">FreshFold</a>
+          <p class="footer-about-title">About Us</p>
+          <p class="footer-about-text">
+            FreshFold provides dependable laundry, dry cleaning, and garment care tailored for busy households and professionals.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Important Links</h3>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><button type="button" class="footer-info-trigger" data-info="faqs">FAQs</button></li>
+            <li><button type="button" class="footer-info-trigger" data-info="terms">Terms of Service</button></li>
+            <li><button type="button" class="footer-info-trigger" data-info="privacy">Privacy Policy</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact Us</h3>
+          <ul class="footer-contact">
+            <li><a href="mailto:care@freshfold.in">care@freshfold.in</a></li>
+            <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li>Mon – Sat: 8:00 AM – 8:00 PM</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Follow Us</h3>
+          <div class="social-links" aria-label="Social media links">
+            <a href="#contact" class="social-link" aria-label="FreshFold on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="FreshFold on Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="FreshFold on X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
+              </svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="FreshFold on YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FreshFold Laundry Services. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Info Modal for FAQs, Terms of Service, Privacy Policy -->
+  <dialog id="info-modal" class="info-modal" aria-labelledby="info-modal-title">
+    <div class="info-modal-content">
+      <div class="info-modal-header">
+        <h3 id="info-modal-title">Information</h3>
+        <button type="button" id="info-modal-close" class="info-modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div id="info-modal-body" class="info-modal-body"></div>
+    </div>
+  </dialog>
+
+  <!-- EmailJS Browser SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <!-- EmailJS Configuration -->
+  <script src="js/email-config.js"></script>
+  <!-- Main Application Logic -->
+  <script src="js/script.js"></script>
+</body>
+</html>
